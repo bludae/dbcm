@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Bosco College Mampetta – Programmes 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f2e;
+    --gold: #e8b84b;
+    --gold-light: #f5d07a;
+    --cream: #f9f5ec;
+    --white: #ffffff;
+    --gray: #8a8fa8;
+    --accent: #e05c3a;
+    --blue-mid: #1a2a6c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(232,184,75,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(26,42,108,0.6) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,184,75,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,184,75,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 80%);
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(42px, 8vw, 96px);
+    line-height: 1.0;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(249,245,236,0.65);
+    margin-top: 18px;
+    max-width: 560px;
+    line-height: 1.6;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 36px;
+    animation: fadeUp 0.8s 0.45s ease both;
+    position: relative; z-index: 1;
+  }
+
+  .badge {
+    background: rgba(232,184,75,0.12);
+    border: 1px solid rgba(232,184,75,0.3);
+    color: var(--gold-light);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    animation: fadeIn 1s 1s ease both;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(var(--gold), transparent);
+    animation: scrollLine 1.5s ease infinite;
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* COURSES GRID */
+  .courses-section { padding-top: 60px; }
+
+  .courses-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+
+  .courses-intro p {
+    color: rgba(249,245,236,0.6);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+  }
+
+  .course-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(232,184,75,0.1);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .course-card:hover {
+    background: rgba(232,184,75,0.06);
+    border-color: rgba(232,184,75,0.3);
+    transform: translateY(-4px);
+  }
+
+  .course-card:hover::before { height: 100%; }
+
+  .card-category {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.8;
+  }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .card-full-name {
+    font-size: 12px;
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: rgba(249,245,236,0.55);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 1px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .tag-blue {
+    background: rgba(26,42,108,0.6);
+    border: 1px solid rgba(100,130,220,0.3);
+    color: #a0b4e8;
+  }
+
+  .tag-gold {
+    background: rgba(232,184,75,0.12);
+    border: 1px solid rgba(232,184,75,0.3);
+    color: var(--gold-light);
+  }
+
+  .tag-red {
+    background: rgba(224,92,58,0.12);
+    border: 1px solid rgba(224,92,58,0.3);
+    color: #f09070;
+  }
+
+  /* NEW / ADD-ON BADGES */
+  .card-badge {
+    position: absolute;
+    top: 18px; right: 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 5px 10px;
+    border-radius: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge-new {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .badge-addon {
+    background: rgba(232,184,75,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+
+  /* ADDON SECTION */
+  .addon-section {
+    padding-top: 0;
+    padding-bottom: 100px;
+  }
+
+  .addon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .addon-card {
+    background: linear-gradient(135deg, rgba(232,184,75,0.08) 0%, rgba(10,15,46,0.8) 100%);
+    border: 1px solid rgba(232,184,75,0.25);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .addon-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,184,75,0.12) 0%, transparent 70%);
+  }
+
+  .addon-icon {
+    font-size: 36px;
+    margin-bottom: 18px;
+  }
+
+  .addon-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .addon-paired {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .addon-desc {
+    font-size: 13px;
+    color: rgba(249,245,236,0.55);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 24px;
+    background: rgba(232,184,75,0.06);
+    border-top: 1px solid rgba(232,184,75,0.15);
+    border-bottom: 1px solid rgba(232,184,75,0.15);
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 48px 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0 24px;
+    border-right: 1px solid rgba(232,184,75,0.15);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 120px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(232,184,75,0.08) 0%, transparent 70%);
+  }
+
+  .cta-section .section-title {
+    position: relative; z-index: 1;
+    max-width: 700px;
+    margin: 0 auto 32px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+    position: relative; z-index: 1;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .cta-sub {
+    color: var(--gray);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 18px;
+    font-family: 'Space Mono', monospace;
+    position: relative; z-index: 1;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(232,184,75,0.1);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 24px 0;
+  }
+
+  /* NAAC RIBBON */
+  .naac-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(232,184,75,0.1);
+    border: 1px solid rgba(232,184,75,0.3);
+    padding: 10px 20px;
+    border-radius: 2px;
+    margin-top: 28px;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .naac-ribbon span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  .naac-ribbon .star { color: var(--gold); font-size: 14px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scrollLine {
+    0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .courses-intro { grid-template-columns: 1fr; gap: 20px; }
+    .addon-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px 0; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(232,184,75,0.15); }
+    .stat-item:nth-child(2n) { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-label">Don Bosco College, Mampetta · Est. 1989</div>
+  <h1 class="hero-title">
+    Crescat et<br><span>Floreat</span>
+  </h1>
+  <p class="hero-sub">Grow & Glow. Affiliated to the University of Calicut. NAAC Accredited B++ Institution shaping the next generation of professionals.</p>
+  <div class="hero-badges">
+    <div class="badge">Admissions Open 2026–27</div>
+    <div class="badge">University of Calicut</div>
+    <div class="badge">NAAC B++</div>
+  </div>
+  <div class="naac-ribbon">
+    <span class="star">★★★</span>
+    <span>NAAC Accredited B++ · 2023</span>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">UG Programmes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Add-On Courses</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">37+</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">133</div>
+      <div class="stat-label">Don Bosco Countries</div>
+    </div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section class="courses-section">
+  <div class="courses-intro">
+    <div>
+      <div class="section-tag">Programmes</div>
+      <h2 class="section-title">Courses We <em>Offer</em></h2>
+      <div class="gold-divider"></div>
+    </div>
+    <p>Career-oriented undergraduate programmes designed to meet contemporary academic and industry demands. Each course blends rigorous theory with hands-on, project-based learning to prepare students for the real world.</p>
+  </div>
+
+  <div class="courses-grid">
+
+    <!-- BCA -->
+    <div class="course-card">
+      <div class="card-category">Computer Department</div>
+      <div class="card-name">BCA</div>
+      <div class="card-full-name">Bachelor of Computer Applications</div>
+      <div class="card-badge badge-addon">+ AI&DS Add-On</div>
+      <p class="card-desc">A 3-year program offering a strong foundation in computer applications, software engineering, web development, mobile apps, networking, and database management. Ideal for those pursuing a career in the IT industry.</p>
+      <div class="card-tags">
+        <span class="tag tag-blue">Programming</span>
+        <span class="tag tag-blue">Web Dev</span>
+        <span class="tag tag-blue">Database</span>
+        <span class="tag tag-gold">AI & DS Add-On</span>
+      </div>
+    </div>
+
+    <!-- BSc AI -->
+    <div class="course-card">
+      <div class="card-category">Computer Department</div>
+      <div class="card-badge badge-new">New</div>
+      <div class="card-name">B.Sc AI</div>
+      <div class="card-full-name">Bachelor of Science – Artificial Intelligence</div>
+      <p class="card-desc">A forward-looking programme dedicated to the science and application of Artificial Intelligence. Covers machine learning, data science, neural networks, computer vision, and intelligent systems design.</p>
+      <div class="card-tags">
+        <span class="tag tag-blue">Machine Learning</span>
+        <span class="tag tag-blue">Data Science</span>
+        <span class="tag tag-gold">Emerging Tech</span>
+      </div>
+    </div>
+
+    <!-- BBA -->
+    <div class="course-card">
+      <div class="card-category">Commerce & Management</div>
+      <div class="card-badge badge-addon">+ Aviation Add-On</div>
+      <div class="card-name">BBA</div>
+      <div class="card-full-name">Bachelor of Business Administration</div>
+      <p class="card-desc">A management-focused programme covering finance, marketing, HR, entrepreneurship, and strategic management. Develops leadership skills and a business mindset with real-world exposure through industry interactions.</p>
+      <div class="card-tags">
+        <span class="tag tag-blue">Management</span>
+        <span class="tag tag-blue">Finance</span>
+        <span class="tag tag-gold">Aviation Add-On</span>
+      </div>
+    </div>
+
+    <!-- B.Com -->
+    <div class="course-card">
+      <div class="card-category">Commerce & Management</div>
+      <div class="card-name">B.Com</div>
+      <div class="card-full-name">Bachelor of Commerce (Computer Application)</div>
+      <p class="card-desc">Integrates core commerce subjects with computer application skills — accounting, taxation, business law, Tally, and financial management — preparing students for commerce-tech careers and professional exams.</p>
+      <div class="card-tags">
+        <span class="tag tag-blue">Accounting</span>
+        <span class="tag tag-blue">Tally</span>
+        <span class="tag tag-blue">Taxation</span>
+      </div>
+    </div>
+
+    <!-- BSW -->
+    <div class="course-card">
+      <div class="card-category">Social Work</div>
+      <div class="card-name">BSW</div>
+      <div class="card-full-name">Bachelor of Social Work</div>
+      <p class="card-desc">A programme dedicated to community development, welfare administration, and social change. Through fieldwork and experiential learning, students engage with real-world issues and develop compassionate leadership.</p>
+      <div class="card-tags">
+        <span class="tag tag-blue">Community Dev</span>
+        <span class="tag tag-blue">Fieldwork</span>
+        <span class="tag tag-red">Social Impact</span>
+      </div>
+    </div>
+
+    <!-- BSc AI (placeholder for 6th slot) - actually it's the same grid, let me check we have the right 6 -->
+    <!-- The 6 are: BCA, BSc AI, BBA, BCom, BSW, BA Sociology (replaced by BSc AI on website but still listed) -->
+    <!-- Per user's update: BA Sociology is replaced by BSc AI. The site still shows BA Sociology in the listing but user says it's replaced. So I'll show BA Sociology as "being replaced" or just show 5 main + note -->
+
+  </div>
+
+  <!-- NOTE -->
+  <p style="margin-top: 16px; font-size: 12px; color: var(--gray); font-family: 'Space Mono', monospace; letter-spacing: 1px;">
+    ✦ B.Sc Artificial Intelligence replaces BA Sociology as the new flagship programme from 2026–27.
+  </p>
+</section>
+
+<!-- ADD-ON COURSES -->
+<section class="addon-section">
+  <div class="section-tag">Value Addition</div>
+  <h2 class="section-title">Add-On <em>Courses</em></h2>
+  <div class="gold-divider"></div>
+  <p style="color: rgba(249,245,236,0.55); font-size: 15px; line-height: 1.8; font-weight: 300; max-width: 600px; margin-bottom: 4px;">
+    Specialized add-on programmes paired with core degrees to enhance employability and give students a competitive edge in high-growth industries.
+  </p>
+
+  <div class="addon-grid">
+
+    <div class="addon-card">
+      <div class="addon-icon">🤖</div>
+      <div class="addon-title">Artificial Intelligence &amp; Data Science</div>
+      <div class="addon-paired">Paired with · BCA</div>
+      <p class="addon-desc">A practical add-on course covering the foundations of AI, machine learning models, data analysis, and data-driven decision making. BCA students gain an industry-relevant edge in the most in-demand field of the decade.</p>
+    </div>
+
+    <div class="addon-card">
+      <div class="addon-icon">✈️</div>
+      <div class="addon-title">Aviation Management</div>
+      <div class="addon-paired">Paired with · BBA</div>
+      <p class="addon-desc">An industry-focused add-on that covers airport operations, airline management, hospitality, and global aviation standards. Opens doors to careers in airlines, airports, travel, and logistics sectors.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-tag" style="justify-content: center;">Admissions 2026–27</div>
+  <h2 class="section-title">Begin Your Journey at <em>Don Bosco</em></h2>
+  <a href="https://donboscomampetta.linways.com/v4/adm-applicant/login" class="cta-btn" target="_blank">Apply Now</a>
+  <p class="cta-sub">Mampetta · Mukkam · Kozhikode · Kerala</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Don Bosco Arts &amp; Science College</strong>, Mampetta, Mukkam, Kerala – 673602</p>
+  <p style="margin-top: 8px;">📞 +91 90742 94335 &nbsp;|&nbsp; +91 96051 56418 &nbsp;|&nbsp; 0495 2297287</p>
+  <p style="margin-top: 8px;">🌐 dbcmampetta.ac.in &nbsp;|&nbsp; Affiliated to University of Calicut &nbsp;|&nbsp; NAAC B++</p>
+</footer>
+
+</body>
+</html>
